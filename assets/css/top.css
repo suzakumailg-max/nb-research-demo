@@ -329,6 +329,7 @@ html {
   position: fixed;
   z-index: 100;
   inset: 0;
+  overflow: hidden; /* 画面外で待機しているパネルがスマホのページ幅を押し広げないようにする */
   visibility: hidden;
   transition: visibility .3s;
 }
@@ -1399,6 +1400,7 @@ html {
 }
 
 .writer-card__link {
+  position: relative; /* 中の読み上げ用テキストの位置の基準にし、横スワイプ時にページ幅を広げないようにする */
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -2666,6 +2668,10 @@ html {
 
 /* 画像:左から幕が開くように現れる
    (枠そのものを隠すと「画面に入った」ことを検知できないため、中の画像だけを隠す) */
+.js-anim [data-anim='reveal'] {
+  overflow: hidden; /* 拡大中の画像が枠の外（スマホでは画面の外）へはみ出さないようにする */
+}
+
 .js-anim [data-anim='reveal'] > img:first-child {
   clip-path: inset(0 100% 0 0);
   transform: scale(1.12);
